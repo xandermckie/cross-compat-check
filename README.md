@@ -6,6 +6,20 @@ behave differently — or silently break — depending on whether it's loaded by
 upload, the Skills API, or a full plugin install). Run it before you check a skill into GitHub
 to share.
 
+<p align="center">
+  <img src="docs/media/demo.gif" alt="The scanner flagging problems in a broken skill, then passing a clean one" width="820">
+</p>
+
+*The bundled scanner on the two fixtures in this repo: a skill with 12 findings, then a clean one with 0. Output is trimmed and colored for readability.*
+
+Try it on the same fixture. It needs Python 3 and nothing else:
+
+```bash
+git clone https://github.com/xandermckie/cross-compat-check.git
+cd cross-compat-check
+python3 scripts/scan_skill.py fixtures/tableau-bad-fixture
+```
+
 It catches things like:
 
 - Claude Code-only frontmatter fields (`argument-hint`, `disable-model-invocation`, `model`,
